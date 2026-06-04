@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dux Aura | The Only Fragrance People Notice Before You Speak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#C8A96E;--gold-light:#E2C98A;--gold-dim:rgba(200,169,110,0.15);--gold-border:rgba(200,169,110,0.3);--ink:#080604;--ink-2:#110E09;--ink-3:#1C1710;--cream:#F2E8D5;--cream-dim:rgba(242,232,213,0.82);--mute:#9A8A70;}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--ink);color:var(--cream);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 1.5rem;background:rgba(8,6,4,0.97);}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;letter-spacing:0.3em;color:var(--gold);text-transform:uppercase;}
+.nav-btn{background:var(--gold);color:var(--ink);padding:0.65rem 1.4rem;font-size:0.78rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap;flex-shrink:0;cursor:pointer;border:none;}
+.hero{position:relative;background:var(--ink);}
+.hero-bg{width:100%;height:60vw;min-height:280px;max-height:420px;background:url('514F4662-F75B-4268-A6F5-FB9F9633787B_opt.jpg') center 20%/cover no-repeat;position:relative;}
+.hero-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,6,4,0.3) 0%,rgba(8,6,4,0.85) 100%);}
+.hero-body{position:relative;z-index:2;padding:1.8rem 1.5rem 0;}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,8vw,3.5rem);font-weight:300;line-height:1.08;margin-bottom:0.9rem;}
+.hero-title strong{font-weight:600;color:var(--gold);}
+.hero-desc{font-size:0.92rem;line-height:1.75;color:var(--cream-dim);margin-bottom:0.8rem;max-width:400px;}
+.hero-desc strong{color:var(--cream);}
+.hero-tagline{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;color:var(--gold);margin-bottom:1.5rem;}
+.hero-tagline strong{font-weight:600;}
+.hero-actions{display:flex;flex-direction:column;gap:0.7rem;margin-bottom:1.8rem;}
+.btn-gold{background:var(--gold);color:var(--ink);padding:1rem 2rem;font-size:0.85rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;text-decoration:none;text-align:center;display:block;transition:background 0.25s;cursor:pointer;border:none;}
+.btn-gold:hover{background:var(--gold-light);}
+.btn-ghost{border:1px solid rgba(200,169,110,0.5);color:var(--gold);padding:1rem 2rem;font-size:0.85rem;font-weight:500;letter-spacing:0.15em;text-transform:uppercase;text-decoration:none;text-align:center;display:block;cursor:pointer;}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--gold-border);border-bottom:1px solid var(--gold-border);padding:1rem 1.5rem;gap:0;background:var(--ink-2);}
+.hstat{text-align:center;padding:0 0.2rem;}
+.hstat-val{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:500;color:var(--gold);display:block;line-height:1.1;}
+.hstat-label{font-size:0.5rem;letter-spacing:0.1em;color:var(--mute);text-transform:uppercase;display:block;margin-top:0.2rem;line-height:1.3;}
+.band{background:var(--gold);padding:1rem 1.5rem;font-size:0.78rem;font-weight:700;letter-spacing:0.12em;color:var(--ink);text-align:center;text-transform:uppercase;line-height:1.6;}
+.band strong{font-weight:700;}
+.gallery-sec{background:var(--ink-2);padding:3.5rem 1.5rem;}
+.gallery-wrap{max-width:1080px;margin:0 auto;}
+.gallery-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,6vw,2.8rem);font-weight:400;line-height:1.15;margin-bottom:2.5rem;}
+.gallery-grid{display:grid;grid-template-columns:1fr;gap:2px;margin-bottom:0;}
+.gallery-item{position:relative;overflow:hidden;aspect-ratio:1;}
+.gallery-img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;}
+.gallery-item:hover .gallery-img{transform:scale(1.03);}
+.gallery-caption{position:absolute;bottom:0;left:0;right:0;padding:1.5rem 1.2rem;background:linear-gradient(to top,rgba(8,6,4,0.92) 0%,transparent 100%);font-size:0.88rem;font-weight:600;letter-spacing:0.05em;color:var(--gold);}
+.sec{padding:3.5rem 1.5rem;}
+.wrap{max-width:1080px;margin:0 auto;}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,6vw,3rem);font-weight:400;line-height:1.15;margin-bottom:1.2rem;}
+.sec-title strong{color:var(--gold);}
+.sec-lead{font-size:0.95rem;line-height:1.9;color:var(--cream-dim);}
+.sec-lead strong{color:var(--cream);}
+.sec-body{font-size:0.95rem;line-height:1.95;color:var(--cream-dim);margin-bottom:1.5rem;}
+.sec-body strong{color:var(--cream);font-weight:600;}
+hr.rule{border:none;border-top:1px solid var(--gold-border);}
+.two-col{display:grid;grid-template-columns:1fr;gap:2rem;margin-top:2rem;}
+.col-title{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:400;margin-bottom:0.9rem;line-height:1.2;}
+.col-title.strong{color:var(--gold);}
+.col-body{font-size:0.93rem;line-height:1.95;color:var(--cream-dim);}
+.col-body strong{color:var(--cream);font-weight:600;}
+.compare-table{display:grid;grid-template-columns:1fr;border:1px solid var(--gold-border);margin-top:2rem;gap:0;}
+.ct-col{padding:1.8rem;text-align:center;border-bottom:1px solid var(--gold-border);}
+.ct-col:last-child{border-bottom:none;}
+.ct-col.theirs{opacity:0.45;}
+.ct-brand{font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--mute);margin-bottom:0.5rem;font-weight:500;}
+.ct-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;margin-bottom:0.6rem;}
+.ct-price{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:600;}
+.ct-col.theirs .ct-price{color:var(--mute);}
+.ct-col.ours .ct-price{color:var(--gold);}
+.timeline{margin-top:2rem;position:relative;}
+.timeline::before{content:'';position:absolute;left:68px;top:0;bottom:0;width:1px;background:var(--gold-border);}
+.tl-row{display:grid;grid-template-columns:68px 1fr;gap:1.2rem;padding:1.8rem 0;border-bottom:1px solid var(--gold-border);}
+.tl-row:last-child{border-bottom:none;}
+.tl-time{font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold);text-align:right;padding-right:1.2rem;padding-top:0.15rem;position:relative;line-height:1.2;}
+.tl-time::after{content:'';position:absolute;right:-5px;top:0.5rem;width:8px;height:8px;border-radius:50%;background:var(--gold);border:2px solid var(--ink);}
+.tl-label{font-size:0.68rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem;font-weight:500;}
+.tl-text{font-size:0.93rem;line-height:1.85;color:var(--cream-dim);}
+.tl-text strong{color:var(--cream);font-weight:600;}
+.testi-grid{display:grid;grid-template-columns:1fr;gap:2px;margin-top:2rem;}
+.testi-card{background:var(--ink-3);padding:2rem;border-left:2px solid transparent;transition:border-color 0.3s;}
+.testi-card:hover{border-left-color:var(--gold);}
+.testi-quote{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;line-height:1.75;color:var(--cream);margin-bottom:1.5rem;}
+.testi-quote strong{font-weight:600;color:var(--gold);}
+.testi-by{display:flex;align-items:center;gap:1rem;}
+.testi-init{width:42px;height:42px;border-radius:50%;background:rgba(200,169,110,0.12);border:1px solid var(--gold-border);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--gold);flex-shrink:0;}
+.testi-name{font-size:0.88rem;font-weight:600;}
+.testi-role{font-size:0.72rem;color:var(--mute);margin-top:0.15rem;}
+.why-grid{display:grid;grid-template-columns:1fr;gap:2px;margin-top:2rem;}
+.why-card{background:var(--ink);padding:2.2rem 1.8rem;}
+.why-title{font-size:0.95rem;font-weight:700;margin-bottom:0.7rem;color:var(--cream);}
+.why-title strong{color:var(--gold);}
+.why-text{font-size:0.93rem;line-height:1.9;color:var(--cream-dim);}
+.why-text strong{color:var(--cream);}
+.order-sec{background:var(--ink-3);border-top:1px solid var(--gold-border);}
+.order-grid{display:grid;grid-template-columns:1fr;gap:3rem;}
+.order-product{background:var(--ink-2);border:1px solid var(--gold-border);padding:0;overflow:hidden;margin:2rem 0;}
+.op-img-wrap img{width:100%;display:block;}
+.op-info{padding:1.5rem;text-align:center;}
+.op-name{font-family:'Cormorant Garamond',serif;font-size:1.3rem;margin-bottom:0.3rem;}
+.op-price{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--gold);font-weight:600;}
+.op-note{font-size:0.75rem;color:var(--mute);margin-top:0.3rem;}
+.op-pills{display:flex;justify-content:center;flex-wrap:wrap;gap:0.5rem;margin-top:1rem;}
+.op-pill{font-size:0.65rem;letter-spacing:0.1em;color:var(--mute);border:1px solid var(--gold-border);padding:0.28rem 0.7rem;text-transform:uppercase;}
+.form-title{font-family:'Cormorant Garamond',serif;font-size:1.8rem;margin-bottom:1.8rem;}
+.fg{margin-bottom:1rem;}
+.fl{display:block;font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--mute);margin-bottom:0.4rem;font-weight:500;}
+.fi,.fs{width:100%;background:var(--ink-2);border:1px solid var(--gold-border);color:var(--cream);padding:0.9rem 1rem;font-size:0.95rem;font-family:'Jost',sans-serif;font-weight:300;outline:none;transition:border-color 0.25s;appearance:none;-webkit-appearance:none;}
+.fi:focus,.fs:focus{border-color:var(--gold);}
+.fi::placeholder{color:var(--mute);}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;}
+.f-commit{background:rgba(200,169,110,0.06);border:1px solid var(--gold-border);padding:1rem;margin:1.3rem 0;font-size:0.88rem;line-height:1.8;color:var(--cream-dim);}
+.f-commit strong{color:var(--gold);font-weight:600;}
+.f-submit{width:100%;background:var(--gold);border:none;color:var(--ink);padding:1.1rem;font-size:0.88rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;cursor:pointer;font-family:'Jost',sans-serif;}
+.f-submit:hover{background:var(--gold-light);}
+.f-secure{text-align:center;font-size:0.72rem;color:var(--mute);margin-top:0.8rem;}
+.field-error{display:none;font-size:0.7rem;color:#ff6b6b;margin-top:0.3rem;letter-spacing:0.02em;font-weight:500;}
+.close-sec{background:var(--ink-2);text-align:center;padding:4rem 1.5rem;border-top:1px solid var(--gold-border);}
+.close-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,7vw,3.5rem);font-weight:400;line-height:1.15;margin-bottom:1.4rem;}
+.close-title strong{color:var(--gold);}
+.close-body{font-size:0.93rem;line-height:1.9;color:var(--cream-dim);margin-bottom:2.2rem;}
+.close-body strong{color:var(--cream);}
+.close-meta{font-size:0.72rem;color:var(--mute);margin-top:1.5rem;line-height:2;}
+footer{background:var(--ink);border-top:1px solid var(--gold-border);padding:2.5rem 1.5rem;text-align:center;}
+.f-logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:600;letter-spacing:0.3em;color:var(--gold);text-transform:uppercase;margin-bottom:0.4rem;}
+.f-tag{font-size:0.72rem;color:var(--mute);letter-spacing:0.15em;margin-bottom:1.5rem;}
+.f-legal{font-size:0.72rem;color:rgba(154,138,112,0.45);line-height:1.8;}
+@media(min-width:768px){
+  nav{padding:1.2rem 3rem;}.nav-logo{font-size:1.6rem;}
+  .hero{min-height:100vh;display:flex;flex-direction:column;}
+  .hero-bg{flex:1;min-height:0;max-height:none;height:auto;position:relative;}
+  .hero-bg::after{background:linear-gradient(110deg,rgba(8,6,4,0.93) 0%,rgba(8,6,4,0.72) 50%,rgba(8,6,4,0.1) 100%);}
+  .hero-body{position:absolute;top:50%;left:0;transform:translateY(-50%);padding:0 4rem;max-width:660px;z-index:2;}
+  .hero-actions{flex-direction:row;}
+  .btn-gold,.btn-ghost{display:inline-block;padding:1rem 2.5rem;}
+  .hero-stats{position:absolute;bottom:0;left:0;right:0;grid-template-columns:repeat(4,1fr);background:rgba(8,6,4,0.6);padding:1.5rem 4rem;border:none;z-index:2;}
+  .hstat-val{font-size:1.9rem;}.hstat-label{font-size:0.65rem;}
+  .sec{padding:5.5rem 4rem;}
+  .gallery-sec{padding:5.5rem 4rem;}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);gap:3px;}
+  .gallery-item{aspect-ratio:auto;}
+  .two-col{grid-template-columns:1fr 1fr;gap:5rem;}
+  .compare-table{grid-template-columns:1fr 1fr;gap:0;}
+  .ct-col{border-bottom:none;}
+  .ct-col.theirs{border-right:1px solid var(--gold-border);border-bottom:none;}
+  .testi-grid{grid-template-columns:1fr 1fr;gap:2px;}
+  .why-grid{grid-template-columns:1fr 1fr;gap:2px;}
+  .order-grid{grid-template-columns:1fr 1fr;gap:5rem;align-items:start;}
+  .fgrid{grid-template-columns:1fr 1fr;gap:1rem;}
+  .social-grid{grid-template-columns:1fr 1fr;gap:3rem !important;}
+}
+/* SUCCESS MESSAGE */
+.success-message {
+  display:none;
+  position:fixed;
+  z-index:1001;
+  left:0;
+  top:0;
+  width:100%;
+  height:100%;
+  background-color:rgba(0,0,0,0.6);
+  animation:fadeIn 0.3s;
+}
+.success-content {
+  background:var(--ink-2);
+  margin:auto;
+  padding:2rem 1.8rem;
+  border:1px solid var(--gold-border);
+  border-radius:8px;
+  width:90%;
+  max-width:420px;
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  box-shadow:0 20px 60px rgba(0,0,0,0.8);
+  animation:slideUp 0.4s ease;
+  text-align:center;
+}
+.success-check {
+  font-size:2.4rem;
+  color:var(--gold);
+  margin-bottom:1rem;
+}
+.success-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;
+  font-weight:400;
+  color:var(--cream);
+  margin:0 0 1rem 0;
+}
+.success-text {
+  font-size:0.9rem;
+  line-height:1.6;
+  color:var(--cream-dim);
+  margin-bottom:0.8rem;
+}
+.success-text strong {
+  color:var(--gold);
+  font-weight:600;
+}
+.success-close {
+  padding:0.85rem 2rem;
+  margin-top:1.5rem;
+  font-size:0.8rem;
+  font-weight:700;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  border:1px solid var(--gold-border);
+  background:transparent;
+  color:var(--gold);
+  cursor:pointer;
+  border-radius:4px;
+  transition:all 0.3s;
+}
+.success-close:hover {
+  background:rgba(200,169,110,0.1);
+}
+
+/* MODAL/POPUP */
+.modal {
+  display: none;
+  position:fixed;
+  z-index:1000;
+  left:0;
+  top:0;
+  width:100%;
+  height:100%;
+  background-color:rgba(0,0,0,0.6);
+  animation:fadeIn 0.3s;
+}
+@keyframes fadeIn {
+  from {opacity:0;}
+  to {opacity:1;}
+}
+.modal-content {
+  background:var(--ink-2);
+  margin:auto;
+  padding:2rem 1.8rem;
+  border:1px solid var(--gold-border);
+  border-radius:8px;
+  width:90%;
+  max-width:420px;
+  max-height:90vh;
+  overflow-y:auto;
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  box-shadow:0 20px 60px rgba(0,0,0,0.8);
+  animation:slideUp 0.4s ease;
+}
+@keyframes slideUp {
+  from {transform:translate(-50%,-60%);opacity:0;}
+  to {transform:translate(-50%,-50%);opacity:1;}
+}
+.modal-header {
+  text-align:center;
+  margin-bottom:1.2rem;
+}
+.modal-check {
+  font-size:2.4rem;
+  color:var(--gold);
+  margin-bottom:0.6rem;
+}
+.modal-title {
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;
+  font-weight:400;
+  color:var(--cream);
+  margin:0;
+}
+.modal-body {
+  margin-bottom:1.4rem;
+}
+.modal-text {
+  font-size:0.9rem;
+  line-height:1.6;
+  color:var(--cream-dim);
+  margin-bottom:0.9rem;
+}
+.modal-summary {
+  background:rgba(200,169,110,0.08);
+  border:1px solid var(--gold-border);
+  padding:1.2rem;
+  border-radius:6px;
+  margin-bottom:1.4rem;
+}
+.modal-summary-label {
+  font-size:0.62rem;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:0.8rem;
+  font-weight:600;
+  display:block;
+}
+.modal-summary-item {
+  font-size:0.85rem;
+  color:var(--cream-dim);
+  line-height:1.6;
+  margin-bottom:0.4rem;
+}
+.modal-summary-item strong {
+  color:var(--cream);
+  font-weight:600;
+}
+.modal-actions {
+  display:flex;
+  flex-direction:column;
+  gap:0.8rem;
+}
+.modal-btn {
+  padding:0.85rem 1rem;
+  font-size:0.8rem;
+  font-weight:700;
+  letter-spacing:0.15em;
+  text-transform:uppercase;
+  border:none;
+  cursor:pointer;
+  transition:all 0.3s;
+  border-radius:4px;
+  text-decoration:none;
+  display:block;
+  text-align:center;
+}
+.modal-btn-whatsapp {
+  background:var(--gold);
+  color:var(--ink);
+}
+.modal-btn-whatsapp:hover {
+  background:var(--gold-light);
+}
+.modal-btn-close {
+  background:transparent;
+  color:var(--gold);
+  border:1px solid var(--gold-border);
+}
+.modal-btn-close:hover {
+  background:rgba(200,169,110,0.1);
+}
+
+</style>
+</head>
+<body>
+
+<nav><div class="nav-logo">Dux Aura</div><a href="#order" class="nav-btn">Order Now</a></nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-body">
+    <h1 class="hero-title"><strong>The Only Fragrance</strong> People Notice Before You Speak</h1>
+    <p class="hero-desc">Not a cologne. Not a nice smell. <strong>Dux Aura is the most powerful Eau de Parfum ever formulated.</strong> Crafted in Saudi Arabia by master perfumers. Imported into Nigeria for the few men who refuse to be forgotten.</p>
+    <div class="hero-tagline"><strong>Wear Dux Aura. Own every room.</strong></div>
+    <div class="hero-actions">
+      <a href="#order" class="btn-gold">Claim Your Bottle</a>
+      <a href="#discover" class="btn-ghost">Discover Dux Aura</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hstat"><span class="hstat-val">2,500+</span><span class="hstat-label">Men Who Wear It</span></div>
+    <div class="hstat"><span class="hstat-val">14h</span><span class="hstat-label">Domination</span></div>
+    <div class="hstat"><span class="hstat-val">₦95,000</span><span class="hstat-label">Final Answer</span></div>
+    <div class="hstat"><span class="hstat-val">90d</span><span class="hstat-label">Guarantee</span></div>
+  </div>
+</section>
+
+<div class="band">If you're comfortable being invisible, stop reading. <strong>This fragrance will burn your obscurity to the ground.</strong></div>
+
+<section class="gallery-sec">
+  <div class="gallery-wrap">
+    <h2 class="gallery-title">Dux Aura In Every Moment</h2>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="green-bottle_opt.jpg" alt="Dux Aura bottle on natural elements" loading="lazy" class="gallery-img">
+        <div class="gallery-caption">The Bottle</div>
+      </div>
+      <div class="gallery-item">
+        <img src="man-white_opt.jpg" alt="Man holding Dux Aura bottle" loading="lazy" class="gallery-img">
+        <div class="gallery-caption">The Man</div>
+      </div>
+      <div class="gallery-item">
+        <img src="man-black_opt.jpg" alt="Man spraying Dux Aura fragrance" loading="lazy" class="gallery-img">
+        <div class="gallery-caption">The Confidence</div>
+      </div>
+      <div class="gallery-item">
+        <img src="lifestyle_opt.jpg" alt="Dux Aura lifestyle collection" loading="lazy" class="gallery-img">
+        <div class="gallery-caption">The Lifestyle</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="sec" style="background:var(--ink-2);" id="discover">
+  <div class="wrap">
+    <h2 class="sec-title"><strong>Every Room Has One Man Who Matters.</strong> Be Him.</h2>
+    <div class="two-col">
+      <div>
+        <h3 class="col-title">The Man Nobody Remembers</h3>
+        <p class="col-body">He dresses well. He's competent. He's on time.<br><br><strong>None of it matters.</strong><br><br>When he enters, nothing changes. Conversations don't pause. <strong>Heads don't turn.</strong> He's tolerated, never commanding. He leaves, and the room breathes easier.</p>
+      </div>
+      <div>
+        <h3 class="col-title strong">The Dux Aura Man</h3>
+        <p class="col-body"><strong>His presence hits before he speaks.</strong><br><br>People stop mid-sentence. Eyes lift. Attention shifts. Unconsciously. Irresistibly.<br><br>He doesn't ask for recognition. <strong>He doesn't need to.</strong><br><br>Dux Aura announces him.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="sec">
+  <div class="wrap">
+    <h2 class="sec-title">Your Outfit Is Fine. <strong>Your Fragrance Is the Problem.</strong></h2>
+    <p class="sec-body">You can wear a bespoke agbada. You can drive a car that stops traffic on Bourdillon. You can have the sharpest mind in the room.</p>
+    <p class="sec-body"><strong>None of that matters if your fragrance is forgettable.</strong></p>
+    <p class="sec-body">For years, the world's most commanding scents have been locked behind absurd prices. Tom Ford Oud Wood? <strong>₦1,200,000 in Nigeria.</strong> That's not luxury. <strong>That's stupidity.</strong></p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="sec" style="background:var(--ink-3);">
+  <div class="wrap">
+    <h2 class="sec-title"><strong>Dux Aura Delivers the Same Power for ₦95,000</strong></h2>
+    <p class="sec-body">Same Saudi Arabia formulation. Same commanding presence. Same 14-hour longevity.</p>
+    <p class="sec-body"><strong>Except you keep ₦1.1 million in your pocket.</strong></p>
+    <div class="compare-table">
+      <div class="ct-col theirs">
+        <div class="ct-brand">Tom Ford</div>
+        <div class="ct-name">Oud Wood EDP</div>
+        <div class="ct-price">₦1,200,000</div>
+      </div>
+      <div class="ct-col ours">
+        <div class="ct-brand">Dux Aura</div>
+        <div class="ct-name">EDP 100ml</div>
+        <div class="ct-price">₦95,000</div>
+      </div>
+    </div>
+    <p class="sec-body" style="margin-top:2rem;"><strong>You'd be a fool to pay ₦1.1 million more for a name.</strong></p>
+    <p class="sec-body">Everyone else is overcharging you. We're not. <strong>Dux Aura is the final answer.</strong></p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="sec" style="background:var(--ink-2);">
+  <div class="wrap">
+    <h2 class="sec-title">Meet Dux Aura. <strong>The World's Best Signature Scent.</strong></h2>
+    <p class="sec-body">This is not "more than a fragrance." <strong>This is the only fragrance that matters.</strong></p>
+    <p class="sec-body">Formulated by the finest perfumers in Saudi Arabia — the undisputed capital of oud. <strong>Masculine power. Relentless longevity. Zero compromise.</strong></p>
+    <p class="sec-body">Imported directly into Nigeria. No middlemen. <strong>No luxury markup.</strong> 100ml of pure, undiluted presence.</p>
+    <p class="sec-body"><strong>Keep ₦1.1 million. Smell unstoppable.</strong></p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="sec">
+  <div class="wrap">
+    <h2 class="sec-title"><strong>The Dux Aura Experience:</strong> 14 Hours of Domination</h2>
+    <div class="timeline">
+      <div class="tl-row">
+        <div class="tl-time">8:00 AM</div>
+        <div><div class="tl-label">First Spray</div><p class="tl-text">Oud, bergamot, cardamot. Warm. Bold. Unmistakable. <strong>You've already won before you step outside.</strong></p></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">8:30 AM</div>
+        <div><div class="tl-label">The Heart Develops</div><p class="tl-text">Rose, vetiver, amber wood, saffron. Richer. Smoother. <strong>Dangerous.</strong></p></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">10:00 AM</div>
+        <div><div class="tl-label">At Work</div><p class="tl-text">You enter a meeting. Someone looks up before you speak. <strong>They don't know why. You do.</strong></p></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">12:00 PM</div>
+        <div><div class="tl-label">Midday</div><p class="tl-text">Hours later, Dux Aura is still present. A colleague asks what you're wearing. <strong>This happens every single day.</strong></p></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">3:00 PM</div>
+        <div><div class="tl-label">Afternoon Meetings</div><p class="tl-text">The scent evolves on your skin. You feel invincible. <strong>Because you are.</strong></p></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">7:00 PM</div>
+        <div><div class="tl-label">Evening Out</div><p class="tl-text">No reapplication. No fading. No excuses. <strong>Dux Aura still projects warmth and authority.</strong></p></div>
+      </div>
+      <div class="tl-row">
+        <div class="tl-time">10:00 PM</div>
+        <div><div class="tl-label">End of Day</div><p class="tl-text">Fourteen hours later, the fragrance remains noticeable. Deeper. Richer. <strong>Unforgettable. That's mastery.</strong></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="sec" style="background:var(--ink-3);">
+  <div class="wrap">
+    <h2 class="sec-title">What Customers Actually Say</h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <p class="testi-quote">"A contractor I'd chased for months stopped mid-discussion and told me <strong>I smelled like old money.</strong> I now wear Dux Aura to every negotiation. <strong>I've never lost.</strong>"</p>
+        <div class="testi-by"><div class="testi-init">E</div><div><div class="testi-name">Emeka D., 41</div><div class="testi-role">Lagos – CEO, Logistics Firm</div></div></div>
+      </div>
+      <div class="testi-card">
+        <p class="testi-quote">"I ordered one bottle. The first evening I wore it, my wife asked what changed. <strong>I ordered three more the next day.</strong>"</p>
+        <div class="testi-by"><div class="testi-init">B</div><div><div class="testi-name">Biodun A., 37</div><div class="testi-role">Ibadan – Bank Manager</div></div></div>
+      </div>
+      <div class="testi-card">
+        <p class="testi-quote">"I was skeptical. At a wedding in Lekki, <strong>five people asked what I was wearing.</strong> I ordered my second bottle before the event ended."</p>
+        <div class="testi-by"><div class="testi-init">C</div><div><div class="testi-name">Chukwuemeka N., 45</div><div class="testi-role">Onitsha – Pharma Distributor</div></div></div>
+      </div>
+      <div class="testi-card">
+        <p class="testi-quote">"I wore Dux Aura to an investor pitch. One investor complimented my fragrance before my presentation. <strong>I closed the deal.</strong>"</p>
+        <div class="testi-by"><div class="testi-init">T</div><div><div class="testi-name">Tayo F., 27</div><div class="testi-role">Lagos – Tech Founder</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="sec" style="background:var(--ink-2);">
+  <div class="wrap">
+    <h2 class="sec-title">Real Men. <strong>Real Reactions.</strong></h2>
+    <div class="social-grid" style="display:grid;grid-template-columns:1fr;gap:2rem;margin-top:2rem;align-items:start;">
+      <div class="social-img">
+        <img src="facebook-comments_opt.jpg" alt="Real Facebook comments and reviews" loading="lazy" style="width:100%;display:block;border-radius:2px;box-shadow:0 12px 40px rgba(0,0,0,0.5);">
+      </div>
+      <div class="social-quotes">
+        <p class="social-quote" style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;line-height:1.75;color:var(--cream);margin-bottom:1.5rem;padding-left:1.2rem;border-left:2px solid var(--gold);">"Omo, Dux Aura no be mates o! <strong>This is premium stuff!</strong>"</p>
+        <p style="font-size:0.75rem;color:var(--mute);margin-bottom:1.3rem;padding-left:1.2rem;">— Adebayo Salami · 12 likes</p>
+        
+        <p class="social-quote" style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;line-height:1.75;color:var(--cream);margin-bottom:1.5rem;padding-left:1.2rem;border-left:2px solid var(--gold);">"Every time I go out, <strong>somebody must ask what I am wearing.</strong>"</p>
+        <p style="font-size:0.75rem;color:var(--mute);margin-bottom:1.3rem;padding-left:1.2rem;">— Chimamanda Ebere · 25 likes</p>
+        
+        <p class="social-quote" style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;line-height:1.75;color:var(--cream);margin-bottom:1.5rem;padding-left:1.2rem;border-left:2px solid var(--gold);">"My husband now smells like a proper <strong>'Big Man' odogwu.</strong>"</p>
+        <p style="font-size:0.75rem;color:var(--mute);padding-left:1.2rem;">— Funke Aboderin · 15 likes</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="sec" style="background:var(--ink-2);">
+  <div class="wrap">
+    <h2 class="sec-title"><strong>Why Dux Aura Destroys Every Competitor</strong></h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-title"><strong>Crafted in Saudi Arabia</strong></div>
+        <p class="why-text">The world's capital of oud perfumery. No other country comes close.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-title"><strong>Inspired by Tom Ford Oud Wood</strong></div>
+        <p class="why-text">But improved. Stronger. Longer. Smarter.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-title"><strong>12 to 14 Hours of Longevity</strong></div>
+        <p class="why-text">Others fade by lunch. <strong>Dux Aura ends the day louder than it started.</strong></p>
+      </div>
+      <div class="why-card">
+        <div class="why-title"><strong>90-Day Money-Back Guarantee</strong></div>
+        <p class="why-text">No one else dares offer this. <strong>Because they know you'd return theirs.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="sec">
+  <div class="wrap">
+    <h2 class="sec-title">The Composition – <strong>Perfection in a Bottle</strong></h2>
+    <p class="sec-body"><strong>Key Notes:</strong> Amber, Honey Oud, Fresh Spices, Floral Accords, Plum, Freesia, Chamomile, Olibanum, Agarwood.</p>
+    <p class="sec-body"><strong>Longevity:</strong> <strong>14 hours.</strong> Not "up to." Guaranteed.</p>
+    <p class="sec-body"><strong>Size:</strong> 100ml Eau de Parfum.<br><strong>Origin:</strong> Saudi Arabia.<br><strong>Character:</strong> Masculine. Commanding. <strong>Unforgettable.</strong></p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="sec" style="background:var(--ink-3);">
+  <div class="wrap">
+    <h2 class="sec-title">Choose Your Package – <strong>Before We Run Out</strong></h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-title"><strong>1 Bottle – ₦95,000</strong></div>
+        <p class="why-text">For the man who wants to try the world's best. <strong>You'll be back.</strong></p>
+      </div>
+      <div class="why-card">
+        <div class="why-title"><strong>2 Bottles – ₦170,000 (Save ₦20,000)</strong></div>
+        <p class="why-text">One at home. One at the office. <strong>Never be caught without power.</strong></p>
+      </div>
+      <div class="why-card">
+        <div class="why-title"><strong>3 Bottles – ₦240,000 (Save ₦45,000)</strong></div>
+        <p class="why-text">For the man who refuses to run out. <strong>The smartest choice by far.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="sec" style="background:var(--ink-2);">
+  <div class="wrap">
+    <h2 class="sec-title">How to Claim Yours <strong>(In 3 Simple Steps)</strong></h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-title"><strong>Step 1: Order Now</strong></div>
+        <p class="why-text">Select your package. Pay <strong>₦1,000 commitment fee</strong> (deducted from final payment).</p>
+      </div>
+      <div class="why-card">
+        <div class="why-title"><strong>Step 2: Instant Confirmation</strong></div>
+        <p class="why-text">Our team confirms your details. Your order ships <strong>immediately.</strong></p>
+      </div>
+      <div class="why-card">
+        <div class="why-title"><strong>Step 3: Deliver in 1–2 Days</strong></div>
+        <p class="why-text">Receive Dux Aura anywhere in Nigeria. <strong>Inspect it. Spray it. Then pay.</strong> Only when <strong>absolutely satisfied.</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="sec">
+  <div class="wrap">
+    <h2 class="sec-title"><strong>Your Purchase Is Bulletproof</strong></h2>
+    <p class="sec-body"><strong>✓ Free Nationwide Delivery</strong><br>No hidden fees. No excuses. Period.</p>
+    <p class="sec-body"><strong>✓ Payment on Delivery</strong><br>You don't pay a kobo until you hold Dux Aura in your hands.</p>
+    <p class="sec-body"><strong>✓ 90-Day Satisfaction Guarantee</strong><br>Try it for three full months. If you're not completely convinced Dux Aura is the best fragrance you've ever worn, <strong>return it for a full refund. No questions. No hassle. Guaranteed.</strong></p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="sec" style="background:var(--ink-2);" id="order">
+  <div class="wrap">
+    <div class="order-grid">
+      <div>
+        <h2 class="sec-title">Ready to Order?</h2>
+        <p class="sec-lead">Tom Ford charges ₦1.2 million for a name. Others sell you watered-down imitations. <strong>Dux Aura gives you Saudi Arabia's finest formulation for ₦95,000.</strong></p>
+        <p class="sec-body"><strong>You will not find a better fragrance on this planet.</strong></p>
+        <div class="order-product">
+          <div class="op-img-wrap"><img src="green-bottle_opt.jpg" alt="Dux Aura" loading="lazy"></div>
+          <div class="op-info">
+            <div class="op-name">Dux Aura Eau de Parfum</div>
+            <div class="op-price">₦95,000</div>
+            <div class="op-note">100ml · Saudi Arabia · Pay on Delivery</div>
+            <div class="op-pills"><span class="op-pill">Free Delivery</span><span class="op-pill">Pay on Delivery</span><span class="op-pill">90-Day Guarantee</span></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3 class="form-title">Complete Your Order</h3>
+        <form id="orderForm" onsubmit="handleOrder(event)">
+          <div class="fg">
+            <label class="fl">Full Name</label>
+            <input type="text" id="f-name" class="fi" placeholder="Your full name" required>
+            <span class="field-error" id="f-name-err"></span>
+          </div>
+          <div class="fg">
+            <label class="fl">Phone Number (We'll call you here)</label>
+            <input type="tel" id="f-phone" class="fi" placeholder="0801 234 5678" required>
+            <span class="field-error" id="f-phone-err"></span>
+          </div>
+          <div class="fg">
+            <label class="fl">WhatsApp (Optional - for text updates)</label>
+            <input type="tel" id="f-whatsapp" class="fi" placeholder="Same as phone or different">
+            <span class="field-error" id="f-whatsapp-err"></span>
+          </div>
+          <div class="fg">
+            <label class="fl">Email</label>
+            <input type="email" id="f-email" class="fi" placeholder="your@email.com" required>
+            <span class="field-error" id="f-email-err"></span>
+          </div>
+          <div class="fg">
+            <label class="fl">Delivery Address</label>
+            <input type="text" id="f-address" class="fi" placeholder="Street, area, city" required>
+            <span class="field-error" id="f-address-err"></span>
+          </div>
+          <div class="fgrid">
+            <div class="fg">
+              <label class="fl">State</label>
+              <select id="f-state" class="fs" required>
+                <option value="">Select State</option>
+                <option>Lagos</option><option>Abuja (FCT)</option><option>Port Harcourt</option><option>Abia</option><option>Adamawa</option><option>Akwa Ibom</option><option>Anambra</option><option>Bauchi</option><option>Bayelsa</option><option>Benue</option><option>Borno</option><option>Cross River</option><option>Delta</option><option>Ebonyi</option><option>Edo</option><option>Ekiti</option><option>Enugu</option><option>Gombe</option><option>Imo</option><option>Jigawa</option><option>Kaduna</option><option>Kano</option><option>Katsina</option><option>Kebbi</option><option>Kogi</option><option>Kwara</option><option>Niger</option><option>Ogun</option><option>Ondo</option><option>Osun</option><option>Oyo</option><option>Plateau</option><option>Sokoto</option><option>Taraba</option><option>Yobe</option><option>Zamfara</option>
+              </select>
+              <span class="field-error" id="f-state-err"></span>
+            </div>
+            <div class="fg">
+              <label class="fl">Package</label>
+              <select id="f-package" class="fs" required>
+                <option value="">Choose Package</option>
+                <option>1 Bottle — ₦95,000</option>
+                <option>2 Bottles — ₦170,000</option>
+                <option>3 Bottles — ₦240,000</option>
+              </select>
+              <span class="field-error" id="f-package-err"></span>
+            </div>
+          </div>
+          <div class="fg">
+            <label class="fl">Preferred Delivery</label>
+            <select id="f-delivery" class="fs" required>
+              <option value="">Select Time</option>
+              <option>Today</option>
+              <option>Tomorrow</option>
+              <option>3 Days from Now</option>
+            </select>
+            <span class="field-error" id="f-delivery-err"></span>
+          </div>
+          <div class="f-commit"><strong>Commitment Fee: ₦1,000</strong><br>Secures your order. Fully deducted from your total on delivery.</div>
+          <button type="submit" class="f-submit">Complete Order — Pay on Delivery</button>
+          <div class="f-secure">🔒 Payment only when you receive your order.</div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<section class="close-sec">
+  <div class="close-title"><strong>Click Below to Claim Your Bottle Now</strong></div>
+  <p class="close-body"><strong>Your room is waiting.</strong></p>
+  <a href="#order" class="btn-gold" style="display:inline-block;padding:1rem 2.5rem;margin-top:1rem;">Order Now — ₦95,000</a>
+  <div class="close-meta">Free Delivery · Pay on Delivery · 90-Day Guarantee · Saudi Arabia Formulated</div>
+</section>
+
+<footer>
+  <div class="f-logo">Dux Aura</div>
+  <div class="f-tag">Eau de Parfum · 100ml · Saudi Arabia · Imported into Nigeria</div>
+  <div class="f-legal">© 2026 Dux Aura. All Rights Reserved.</div>
+</footer>
+
+<script>
+function handleOrder(e) {
+  e.preventDefault();
+
+  var name = document.getElementById('f-name').value.trim();
+  var phone = document.getElementById('f-phone').value.trim();
+  var whatsapp = document.getElementById('f-whatsapp').value.trim();
+  var email = document.getElementById('f-email').value.trim();
+  var address = document.getElementById('f-address').value.trim();
+  var state = document.getElementById('f-state').value;
+  var pkg = document.getElementById('f-package').value;
+  var delivery = document.getElementById('f-delivery').value;
+
+  if (!name || !phone || !email || !address || !state || !pkg || !delivery) {
+    alert('Please fill in all fields');
+    return;
+  }
+
+  if (!email.includes('@')) {
+    alert('Please enter a valid email address');
+    return;
+  }
+
+  // Show loading message
+  var btn = document.querySelector('.f-submit');
+  var originalText = btn.textContent;
+  btn.textContent = 'Processing...';
+  btn.disabled = true;
+
+  // Send to Google Apps Script
+  var scriptURL = 'https://script.google.com/macros/s/AKfycbzsTLilTvhftd5et15R83WrkOnTCNMU_kO8IoKw4O3mKw_M_JI0ALbgZykFTpQrKOFYFw/exec';
+  
+  fetch(scriptURL, {
+    method: 'POST',
+    body: JSON.stringify({
+      name: name,
+      phone: phone,
+      whatsapp: whatsapp,
+      email: email,
+      address: address,
+      state: state,
+      package: pkg,
+      delivery: delivery
+    })
+  }).then(function(response) {
+    // Reset button
+    btn.textContent = originalText;
+    btn.disabled = false;
+
+    // Populate modal with order details
+    document.getElementById('modal-name').textContent = name;
+    document.getElementById('modal-package').textContent = pkg;
+    document.getElementById('modal-state').textContent = state;
+    document.getElementById('modal-address').textContent = address;
+    document.getElementById('modal-delivery').textContent = delivery;
+    
+    // Show modal
+    var modal = document.getElementById('orderModal');
+    modal.style.display = 'block';
+    
+    // Reset form
+    document.getElementById('orderForm').reset();
+  }).catch(function(error) {
+    // Reset button
+    btn.textContent = originalText;
+    btn.disabled = false;
+    alert('Error submitting order. Please try again.');
+    console.error('Error:', error);
+  });
+}
+
+function closeModal() {
+  var modal = document.getElementById('orderModal');
+  modal.style.display = 'none';
+  
+  // Get phone from form
+  var phone = document.getElementById('f-phone').value.trim();
+  
+  // Show success message
+  document.getElementById('success-phone').textContent = phone;
+  document.getElementById('successMessage').style.display = 'block';
+}
+
+function closeSuccessMessage() {
+  var successMsg = document.getElementById('successMessage');
+  successMsg.style.display = 'none';
+}
+
+function openWhatsAppFromModal(name, pkg, state, address, delivery) {
+  var lines = [
+    'Hi! I just placed an order:',
+    '',
+    'Name: ' + name,
+    'Package: ' + pkg,
+    'State: ' + state,
+    'Address: ' + address,
+    'Delivery: ' + delivery,
+    '',
+    'Please confirm my delivery. Thanks!'
+  ];
+
+  var msg = lines.join('%0A');
+  var waNumber = '2349060757378';
+  var waURL = 'https://wa.me/' + waNumber + '?text=' + msg;
+
+  window.open(waURL, '_blank');
+}
+
+window.onclick = function(event) {
+  var modal = document.getElementById('orderModal');
+  var successMsg = document.getElementById('successMessage');
+  if (event.target == modal) {
+    modal.style.display = 'none';
+  }
+  if (event.target == successMsg) {
+    successMsg.style.display = 'none';
+  }
+}
+</script>
+
+<!-- ORDER SUCCESS MODAL -->
+<div id="orderModal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <div class="modal-check">✓</div>
+      <h2 class="modal-title">Order Received!</h2>
+    </div>
+    
+    <div class="modal-body">
+      <p class="modal-text">Thanks, <strong id="modal-name">Customer</strong>!</p>
+      
+      <p class="modal-text">Your order has been received and verified.</p>
+      
+      <p class="modal-text">Our sales rep will confirm your delivery within 30 minutes.</p>
+      
+      <div class="modal-summary">
+        <span class="modal-summary-label">Order Summary</span>
+        <div class="modal-summary-item">Package: <strong id="modal-package">-</strong></div>
+        <div class="modal-summary-item">State: <strong id="modal-state">-</strong></div>
+        <div class="modal-summary-item">Address: <strong id="modal-address">-</strong></div>
+        <div class="modal-summary-item">Delivery: <strong id="modal-delivery">-</strong></div>
+      </div>
+    </div>
+    
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-whatsapp" id="whatsapp-btn" onclick="openWhatsAppFromModal(document.getElementById('modal-name').textContent, document.getElementById('modal-package').textContent, document.getElementById('modal-state').textContent, document.getElementById('modal-address').textContent, document.getElementById('modal-delivery').textContent)">
+        💬 Message us on WhatsApp
+      </button>
+      <button class="modal-btn modal-btn-close" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS MESSAGE -->
+<div id="successMessage" class="success-message">
+  <div class="success-content">
+    <div class="success-check">✓</div>
+    <h3 class="success-title">Order Confirmed!</h3>
+    <p class="success-text">Your order has been saved.</p>
+    <p class="success-text">We'll call you on:<br><strong id="success-phone">-</strong><br>within 30 minutes.</p>
+    <button class="success-close" onclick="closeSuccessMessage()">Close</button>
+  </div>
+</div>
+
+</body>
+</html>
